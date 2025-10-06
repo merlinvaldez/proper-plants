@@ -1,16 +1,13 @@
-import { useState } from "react";
-import { PLANTS } from "./data";
-import Cart from "./Cart";
-import Plants from "./Plants";
+import Plants from "./plants/Plants";
+import Cart from "./cart/Cart";
+import PLANTS from "./data";
 
 export default function App() {
-  const [selectedPlant, addPlant] = useState();
   return (
     <>
       <h1>Proper Plants</h1>
       <main>
         <Plants plants={PLANTS}></Plants>
-        <Cart selectedPlant={selectedPlant} addPlant={addPlant}></Cart>
       </main>
     </>
   );
