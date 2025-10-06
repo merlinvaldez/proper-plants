@@ -5,8 +5,9 @@ import { useState } from "react";
 
 export default function App() {
   const [cart, setCart] = useState([]);
+
   const addToCart = (plant) => {
-    const itemExists = cart.find((item) => item.id === plant.id);
+    const itemExists = cart.find((i) => i.id === plant.id);
     if (itemExists) {
       setCart(
         cart.map((item) =>
@@ -34,7 +35,7 @@ export default function App() {
     <>
       <h1>Proper Plants</h1>
       <main>
-        <Plants plants={PLANTS}></Plants>
+        <Plants plants={PLANTS} addToCart={addToCart}></Plants>
         <Cart
           cart={cart}
           removeFromCart={removeFromCart}
